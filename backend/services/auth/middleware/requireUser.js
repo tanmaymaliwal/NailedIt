@@ -22,8 +22,7 @@ export async function requireUser(req, res, next) {
     // 4. If user doesn't exist, create one
     if (!user) {
       // Fetch user details from Clerk
-      const client = await clerkClient();
-      const clerkUser = await client.users.getUser(userId);
+      const clerkUser = await clerkClient.users.getUser(userId);
 
       // Get primary email
       const primaryEmail = clerkUser.emailAddresses.find(
@@ -59,4 +58,4 @@ export async function requireUser(req, res, next) {
       error: "Internal server error"
     });
   }
-}
+};
