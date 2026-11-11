@@ -2,7 +2,11 @@ import mongoose from "mongoose";
 
 const userSchema = new mongoose.Schema(
     
-        {
+        {   clerkUserId:{
+            type: String,
+            required: true,
+            unique: true,
+        },
             name: {
                 type: String,
                 required: true,
@@ -12,19 +16,16 @@ const userSchema = new mongoose.Schema(
                 required: true,
                 unique: true,
             },
-            password: {
-                type: String,
-                required: true,
-            },
+            
             interviewCoin:{
                 type: Number,
                 default: 150,
             },
-            role: {
-                type: String,
-                enum: ["user", "admin"],
-                default: "user",
-            },
+           
         },
     
 { timestamps: true });
+
+const User = mongoose.model("User", userSchema);
+
+export default User;
