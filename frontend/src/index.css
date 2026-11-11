@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+
+/* Clerk input placeholder */
+.cl-formFieldInput::placeholder {
+  color: #A1A1AA !important;
+  opacity: 1 !important;
+}

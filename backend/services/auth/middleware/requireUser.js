@@ -1,6 +1,6 @@
 
 import { getAuth, clerkClient } from "@clerk/express";
-import User from "../models/User.js";
+import User from "../models/user.model.js";
 
 export async function requireUser(req, res, next) {
   try {
@@ -47,7 +47,7 @@ export async function requireUser(req, res, next) {
 
     // 5. Attach MongoDB user to request
     req.user = user;
-
+    console.log("User saved/found:", user._id, user.email)
     // 6. Pass control to the next middleware/controller
     next();
 
