@@ -1,31 +1,52 @@
+import "dotenv/config";
 import express from "express";
 import proxy from "express-http-proxy";
-import dotenv from "dotenv";
 import morgan from "morgan";
 import cors from "cors";
+import { clerkMiddleware, getAuth } from "@clerk/express";
+import { getCurrentUser } from "./controllers/user.controller.js";
+import { cacheUser } from "./lib/userCache.js";
+import { isAuth } from "./middleware/isAuth.js";
 
-
-dotenv.config();    
 const app = express();
-app.use(express.json());
+
 app.use(cors({
-    origin: "http://localhost:5173",
-    credentials: true,
+  origin: "http://localhost:5173",
+  credentials: true,
 }));
 
 app.use(morgan("dev"));
-const PORT = process.env.PORT ;
+app.use(clerkMiddleware());   // must come before any route that uses getAuth
+
+const PORT = process.env.PORT || 8000;
 
 app.get("/", (req, res) => {
-    res.send("Hello from Gateway");
-}
-);
+  res.send("Hello from Gateway");
+});
 
-app.use("/api/auth", proxy(process.env.AUTH_SERVICE_URL,{
+app.use(
+  "/api/auth",
+  proxy(process.env.AUTH_SERVICE_URL, {
     proxyReqPathResolver: (req) => req.originalUrl,
+
+    // Runs on the auth service's response, before it goes back to the browser
+    userResDecorator: async (proxyRes, proxyResData, userReq) => {
+      try {
+        if (userReq.originalUrl === "/api/auth/login" && proxyRes.statusCode === 200) {
+          const { userId } = getAuth(userReq);
+          const user = JSON.parse(proxyResData.toString("utf8"));
+          if (userId) await cacheUser(userId, user);
+        }
+      } catch (err) {
+        console.error("Could not cache user:", err.message);
+      }
+      return proxyResData; // send the response to the browser unchanged
+    },
   })
 );
 
+app.get("/api/me", isAuth, getCurrentUser);
+
 app.listen(PORT, () => {
-    console.log(`Gateway server is running on port ${PORT}`);
+  console.log(`Gateway server is running on port ${PORT}`);
 });
