@@ -1,23 +1,48 @@
+import { useState, useEffect } from 'react'
 import { Routes, Route } from 'react-router-dom'
-
-import { useEffect } from 'react'
-
 import { useAuth } from '@clerk/react'
-import api from './lib/axios'
 import ProtectedRoute from './components/ProtectedRoute'
 import Home from './pages/Home'
 import Dashboard from './pages/Dashboard'
+import { getCurrentUser } from './apis/user.api.js'
 
 export default function App() {
   const { isLoaded, isSignedIn } = useAuth()
+  const [user, setUser] = useState(null)
+  const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    if (!isLoaded || !isSignedIn) return
-    api
-      .post('/api/auth/login')
-      .then((res) => console.log('User synced:', res.data))
-      .catch((err) => console.error(err.response?.data?.error || err.message))
+    if (!isLoaded) return
+
+    if (!isSignedIn) {
+      setUser(null)
+      setLoading(false)
+      return
+    }
+
+    let cancelled = false
+    setLoading(true)
+    getCurrentUser()
+      .then((data) => {
+        if (!cancelled) setUser(data?.user ?? null)
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false)
+      })
+
+    return () => {
+      cancelled = true
+    }
   }, [isLoaded, isSignedIn])
+
+  // Show the bar only while Clerk loads, or while a signed-in user's data loads
+  if (!isLoaded || (isSignedIn && loading)) {
+    return (
+      <div className="fixed top-0 left-0 w-full z-[9999]">
+        <div className="h-1 bg-black animate-pulse w-full" />
+      </div>
+    )
+  }
 
   return (
     <Routes>
