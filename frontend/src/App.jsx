@@ -38,7 +38,7 @@ export default function App() {
   // Show the bar only while Clerk loads, or while a signed-in user's data loads
   if (!isLoaded || (isSignedIn && loading)) {
     return (
-      <div className="fixed top-0 left-0 w-full z-[9999]">
+      <div className="fixed top-0 left-0 w-full z-9999">
         <div className="h-1 bg-black animate-pulse w-full" />
       </div>
     )
