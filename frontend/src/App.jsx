@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, Navigate } from 'react-router-dom'
 import { useAuth } from '@clerk/react'
 import ProtectedRoute from './components/ProtectedRoute'
 import Home from './pages/Home'
@@ -46,13 +46,15 @@ export default function App() {
 
   return (
     <Routes>
-      <Route path="/" element={<Home />} />
+      <Route path="/" element={user? <Navigate to="/dashboard"  replace/> :
+      <Home setUser={setUser}/>} />
       <Route
         path="/dashboard"
         element={
+          user ?
           <ProtectedRoute>
-            <Dashboard />
-          </ProtectedRoute>
+            <Dashboard user={user} setUser={setUser}/>
+          </ProtectedRoute>: <Navigate to="/" replace/>
         }
       />
     </Routes>
