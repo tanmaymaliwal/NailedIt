@@ -25,6 +25,7 @@ export default function App() {
     getCurrentUser()
       .then((data) => {
         if (!cancelled) setUser(data?.user ?? null)
+          
       })
       .finally(() => {
         if (!cancelled) setLoading(false)
