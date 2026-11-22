@@ -7,6 +7,7 @@ import api from '../lib/axios';
 import { useDispatch, useSelector } from 'react-redux'
 import { setResume } from '../redux/resumeSlice'
 import { PolarAngleAxis, RadialBar, RadialBarChart } from "recharts"
+import { useCoins } from '../apis/user.api';
 
 
 const ScoreRing = ({ score }) => {
@@ -89,16 +90,17 @@ function Scorer({ user, setUser }) {
         try {
             setLoading(true)
 
-            // try {
-            //     const coinResponse = await useCoins({ coins: 10, action: "resume-scorer" })
-            //     setUser((prev) => ({
-            //         ...prev, interviewCoin: coinResponse?.interviewCoin,
-            //     }))
-            // } catch (error) {
-            //     setLoading(false)
-            //     alert("Failed to use coins.")
-            //     return;
-            // }
+            try {
+                const coinResponse = await useCoins({ coins: 10, action: "resume-scorer" })
+                setUser((prev) => ({
+                    ...prev, interviewCoin: coinResponse?.interviewCoin,
+                }))
+            } catch (error) {
+                console.error("useCoins failed:", error.response?.status, error.response?.data || error.message)
+    setLoading(false)
+    alert("Failed to use coins.")
+    return;
+            }
 
             const formData = new FormData()
             formData.append("resume", file)

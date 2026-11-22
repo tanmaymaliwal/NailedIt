@@ -14,10 +14,12 @@ function DownloadBtn({ docRef, user, setUser }) {
             
                 const coinResponse = await useCoins({ coins: 10, action: "download-pdf" })
 
-                await handlePdf()
+                
                 setUser((prev) => ({
                     ...prev, interviewCoin: coinResponse?.interviewCoin,
                 }))
+
+               handlePdf()
             
           
 
