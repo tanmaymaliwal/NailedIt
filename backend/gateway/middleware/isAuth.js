@@ -15,6 +15,7 @@ export async function isAuth(req, res, next) {
       const cached = await redis.get(userKey(userId));
       if (cached) {
         req.user = JSON.parse(cached);
+        console.log("Authenticated user:", req.user);
         return next();
       }
     } catch (err) {
@@ -30,6 +31,7 @@ export async function isAuth(req, res, next) {
 
     await cacheUser(userId, data);
     req.user = data;
+    console.log("Authenticated user:", req.user);
     next();
   } catch (error) {
     console.error("isAuth failed:", error.response?.status, error.response?.data || error.message);

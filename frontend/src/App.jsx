@@ -5,12 +5,16 @@ import ProtectedRoute from './components/ProtectedRoute'
 import Home from './pages/Home'
 import Dashboard from './pages/Dashboard'
 import { getCurrentUser } from './apis/user.api.js'
+import { getResume } from './apis/resume.api.js'
+import { setResume } from './redux/resumeSlice.js'
+import { useDispatch } from 'react-redux'
+import Scorer from './pages/Scorer.jsx'
 
 export default function App() {
   const { isLoaded, isSignedIn } = useAuth()
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(true)
-
+  const dispatch = useDispatch()
   useEffect(() => {
     if (!isLoaded) return
 
@@ -36,6 +40,17 @@ export default function App() {
     }
   }, [isLoaded, isSignedIn])
 
+  useEffect(()=>{
+
+    const getResumeData = async()=>{
+      const result = await getResume()
+      dispatch(setResume(result?.data))
+    }
+
+    getResumeData()
+
+  },[])
+
   // Show the bar only while Clerk loads, or while a signed-in user's data loads
   if (!isLoaded || (isSignedIn && loading)) {
     return (
@@ -49,15 +64,17 @@ export default function App() {
     <Routes>
       <Route path="/" element={user? <Navigate to="/dashboard"  replace/> :
       <Home setUser={setUser}/>} />
-      <Route
-        path="/dashboard"
-        element={
-          user ?
-          <ProtectedRoute>
-            <Dashboard user={user} setUser={setUser}/>
-          </ProtectedRoute>: <Navigate to="/" replace/>
-        }
-      />
+      <Route path='/' element={
+      user ? <Navigate to="/dashboard" replace/> : <Home setUser={setUser}/>
+      }/>
+
+    <Route path='/dashboard' element={
+      user ? <Dashboard user={user} setUser={setUser}/> 
+      : <Navigate to="/" replace/> }/>
+
+      <Route path='/scorer' element={
+      user ? <Scorer user={user} setUser={setUser}/> 
+      : <Navigate to="/" replace/> }/>
     </Routes>
   )
 }

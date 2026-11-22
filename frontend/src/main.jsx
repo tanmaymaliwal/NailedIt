@@ -4,6 +4,8 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
 import { dark } from '@clerk/themes'
+import { Provider } from 'react-redux'
+import { store } from './redux/store.js'
 
 const PUBLISHABLE_KEY = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY
 
@@ -88,7 +90,9 @@ createRoot(document.getElementById('root')).render(
   }}
 >
       <BrowserRouter>
-        <App />
+      <Provider store={store}>
+    <App />
+    </Provider>
       </BrowserRouter>
     </ClerkProvider>
 )

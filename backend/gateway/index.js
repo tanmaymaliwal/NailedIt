@@ -7,6 +7,7 @@ import { clerkMiddleware, getAuth } from "@clerk/express";
 import { getCurrentUser } from "./controllers/user.controller.js";
 import { cacheUser } from "./lib/userCache.js";
 import { isAuth } from "./middleware/isAuth.js";
+import { proxyWithHeaders } from "./utils/proxyWithHeaders.js";
 
 const app = express();
 
@@ -44,7 +45,7 @@ app.use(
     },
   })
 );
-
+app.use("/api/resume",isAuth, proxyWithHeaders(process.env.RESUME_SERVICE_URL));
 app.get("/api/me", isAuth, getCurrentUser);
 
 app.listen(PORT, () => {
