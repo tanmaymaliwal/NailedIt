@@ -9,6 +9,7 @@ import { getResume } from './apis/resume.api.js'
 import { setResume } from './redux/resumeSlice.js'
 import { useDispatch } from 'react-redux'
 import Scorer from './pages/Scorer.jsx'
+import ResumeBuilder from './pages/ResumeBuilder.jsx'
 
 export default function App() {
   const { isLoaded, isSignedIn } = useAuth()
@@ -74,6 +75,10 @@ export default function App() {
 
       <Route path='/scorer' element={
       user ? <Scorer user={user} setUser={setUser}/> 
+      : <Navigate to="/" replace/> }/>
+
+      <Route path='/resume' element={
+      user ? <ResumeBuilder user={user} setUser={setUser}/> 
       : <Navigate to="/" replace/> }/>
     </Routes>
   )
