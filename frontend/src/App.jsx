@@ -10,6 +10,9 @@ import { setResume } from './redux/resumeSlice.js'
 import { useDispatch } from 'react-redux'
 import Scorer from './pages/Scorer.jsx'
 import ResumeBuilder from './pages/ResumeBuilder.jsx'
+import InterviewStart from './pages/InterviewStart.jsx'
+import InterviewPage from './pages/InterviewPage.jsx'
+import InterviewReport from './pages/InterviewReport.jsx'
 
 export default function App() {
   const { isLoaded, isSignedIn } = useAuth()
@@ -63,8 +66,6 @@ export default function App() {
 
   return (
     <Routes>
-      <Route path="/" element={user? <Navigate to="/dashboard"  replace/> :
-      <Home setUser={setUser}/>} />
       <Route path='/' element={
       user ? <Navigate to="/dashboard" replace/> : <Home setUser={setUser}/>
       }/>
@@ -80,6 +81,18 @@ export default function App() {
       <Route path='/resume' element={
       user ? <ResumeBuilder user={user} setUser={setUser}/> 
       : <Navigate to="/" replace/> }/>
-    </Routes>
+
+      <Route path='/interview' element={
+      user ? <InterviewStart user={user} setUser={setUser}/> 
+      : <Navigate to="/" replace/> }/>
+
+      <Route path='/interview/:id' element={
+      user ? <InterviewPage user={user} setUser={setUser}/> 
+      : <Navigate to="/" replace/> }/>
+
+      <Route path='/interview/:id/report' element={
+      user ? <InterviewReport user={user} setUser={setUser}/> 
+      : <Navigate to="/" replace/> }/>
+</Routes>
   )
 }
