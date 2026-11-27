@@ -4,6 +4,9 @@ import Sidebar from "../components/Sidebar";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@clerk/react";
 import { FiSidebar } from "react-icons/fi";
+import { getAllInterviews } from "../apis/interview.api";
+import Statbox from '../components/Statbox'
+import InterviewGraph from '../components/InterviewGraph'
 
 function Dashboard({ user, setUser }) {
   const [sidebarOpen, setSidebarOpen] = useState(true);
@@ -28,7 +31,20 @@ function Dashboard({ user, setUser }) {
 
   const [hrCount, setHrCount] = useState(0);
 
- 
+  useEffect(() => {
+
+    const fetchInterviews = async () => {
+      const response = await getAllInterviews()
+      setStats(response.stats)
+      setTechnicalData(response.technicalData)
+      setHrData(response.hrData)
+      setTechnicalCount(response.technicalCount)
+      setHrCount(response.hrCount)
+    }
+
+    fetchInterviews()
+
+  }, [])
 
   const navigate = useNavigate();
   const { signOut } = useAuth();
@@ -92,8 +108,8 @@ function Dashboard({ user, setUser }) {
 
         <div className='h-px bg-black/8 mb-5 md:mb-6' />
 
-        {/* <div className='grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5 md:gap-3'> */}
-{/* 
+        <div className='grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5 md:gap-3'> 
+
           <Statbox
             label="Total Interviews"
 
@@ -179,7 +195,7 @@ function Dashboard({ user, setUser }) {
           hrData={hrData}
           hrCount={hrCount}
           />
-         */}
+        
 
       </motion.main>
       

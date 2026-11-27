@@ -13,6 +13,7 @@ import ResumeBuilder from './pages/ResumeBuilder.jsx'
 import InterviewStart from './pages/InterviewStart.jsx'
 import InterviewPage from './pages/InterviewPage.jsx'
 import InterviewReport from './pages/InterviewReport.jsx'
+import Roadmap from './pages/Roadmap.jsx'
 
 export default function App() {
   const { isLoaded, isSignedIn } = useAuth()
@@ -93,6 +94,12 @@ export default function App() {
       <Route path='/interview/:id/report' element={
       user ? <InterviewReport user={user} setUser={setUser}/> 
       : <Navigate to="/" replace/> }/>
+
+<Route path='/roadmap' element={
+      user ? <Roadmap user={user} setUser={setUser}/> 
+      : <Navigate to="/" replace/> }/>
 </Routes>
+
+
   )
 }
