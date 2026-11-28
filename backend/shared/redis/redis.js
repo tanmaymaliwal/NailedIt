@@ -2,4 +2,8 @@ import Redis from "ioredis";
 
 const redis = new Redis("redis://localhost:6379");
 
+redis.on("connect", () => {
+  console.log("Connected to Redis");
+});
+
 export default redis;

@@ -14,6 +14,7 @@ import InterviewStart from './pages/InterviewStart.jsx'
 import InterviewPage from './pages/InterviewPage.jsx'
 import InterviewReport from './pages/InterviewReport.jsx'
 import Roadmap from './pages/Roadmap.jsx'
+import Billing from './pages/Billing.jsx'
 
 export default function App() {
   const { isLoaded, isSignedIn } = useAuth()
@@ -97,6 +98,11 @@ export default function App() {
 
 <Route path='/roadmap' element={
       user ? <Roadmap user={user} setUser={setUser}/> 
+      : <Navigate to="/" replace/> }/>
+
+
+<Route path='/billing' element={
+      user ? <Billing user={user} setUser={setUser}/> 
       : <Navigate to="/" replace/> }/>
 </Routes>
 

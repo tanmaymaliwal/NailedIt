@@ -242,7 +242,7 @@ function Sidebar({
                         animate={{ x: 0 }}
                         exit={{ x: -280 }}
                         transition={{ duration: 0.25, ease: "easeInOut" }}
-                        className='fixed top-0 left-0 h-screen w-72 max-w-[85vw] bg-white border-r border-black/8 flex flex-col z-50 md:hidden overflow-hidden'>
+                        className='fixed top-0 left-0 h-screen w-70 max-w-[85vw] bg-white border-r border-black/8 flex flex-col z-50 md:hidden overflow-hidden'>
                         {inner}
                     </motion.aside>
                 )}
